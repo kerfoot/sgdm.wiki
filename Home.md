@@ -9,6 +9,8 @@ Welcome to the sgdm wiki!
 
 ## License
 
+Other than those directly employed by or affiliated by [Teledyne Webb Research Corporation](http://www.teledynemarine.com/webb-research/), this software is packaged and distributed under the [GNUv3.0 Public License](https://github.com/kerfoot/sgdm/blob/master/LICENSE).
+
 ## Installation
 
 
