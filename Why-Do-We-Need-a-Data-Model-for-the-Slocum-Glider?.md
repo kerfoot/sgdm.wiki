@@ -13,4 +13,4 @@ While money has continued to flow to both [TWRC]() and the associated instrument
 
 While this has resulted in a number of publicly available software packages addressing some of these issues, the larger issue of a standards-based Slocum glider data model remains elusive...
 
-<b>Those days are over...</b>
+[<b>Those days are over...</b>]()
