@@ -16,7 +16,7 @@ that matched what remote sensing by satelIite provided for the sea surface. Mult
 ships by a factor of 100 was economically out of the
 question."
 
-Built around "pioneering ocean engineer" Doug Webb's underwater glider concept, Stommel's imagination was sparked by the opportunity gliders provided to broaden our understanding of the oceans and perhaps even more important to him, by the potential it had to draw peoples interest and excitement for ocean dynamics.
+Built around Doug Webb's underwater glider concept, Stommel's imagination was sparked by the opportunity gliders provided to broaden our understanding of the oceans and perhaps even more important to him, by the potential it had to draw peoples interest and excitement for ocean dynamics.
 
 The initial goals were to build a platform that achieved the following:
 + Deployable by a single operator via small boat
