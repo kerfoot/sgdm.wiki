@@ -8,9 +8,18 @@ While money has continued to flow to both [TWRC]() and the associated instrument
 
 + [SOCIB glider_toolbox](https://github.com/socib/glider_toolbox)
 + [EGO Glider Processing](https://www.seanoe.org/data/00343/45402/)
-+ [SOCCO GliderTools](https://gitlab.com/socco/GliderTools)
 + [ANFOG Gliderscope](http://imos.org.au/gliderscope/)
 
-Each of these toolboxes provides some type of more formalized data model for the Slocum glider, but the larger issue of a standards-based Slocum glider data model remains.
+Each of these toolboxes provides some type of more formalized data model for the Slocum glider, but the larger issue of a standards-based Slocum glider data model remains. The individual data models used in these community toolboxes are programming language specific, not fully self-describing and were implemented to serve a specific purpose. 
 
-[<b>Those days are over...</b>]()
+One of the more recent toolboxes, the [SOCCO GliderTools](https://gitlab.com/socco/GliderTools) has embraced the [NetCDF data model](https://www.unidata.ucar.edu/software/netcdf/) to provide a data model that is completely self-describing and self-contained.  The toolbox is python package that uses the [pandas](https://pandas.pydata.org/) and [xarray](http://xarray.pydata.org/en/stable/) libraries to represent glider data as a NetCDF-like base data model for processing glider data through varying levels of quality control and the calculation of derived parameters, all while recording the processing steps and adding additional metadata to the underlying data measured by the glider.  This toolbox is a big step forward in glider data processing.
+
+Unfortunately for Slocum glider operators, the [SOCCO GliderTools](https://gitlab.com/socco/GliderTools) toolbox was developed for the Seaglider and much of the metadata stored in this data model comes from the source NetCDF files written by the Seaglider basestation.
+
+The current Slocum glider data model is nothing more than a bunch of tabular ASCII data files with header lines prepended to the file.  Some drawbacks of this data file/model approach include:
+
++ Awkward/cryptic names for variables/sensors
++ Poorly chosen (or missing) default sensor units
++ Missing/incomplete metadata for instruments including instrument descriptions, serial numbers, calibration dates, etc.
+
+[<b>Well, those days are over...</b>]()
