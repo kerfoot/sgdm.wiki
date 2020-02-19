@@ -11,6 +11,6 @@ While money has continued to flow to both [TWRC]() and the associated instrument
 + [SOCCO GliderTools](https://gitlab.com/socco/GliderTools)
 + [ANFOG Gliderscope](http://imos.org.au/gliderscope/)
 
-While this has resulted in a number of publicly available software packages addressing some of these issues, the larger issue of a standards-based Slocum glider data model remains.
+Each of these toolboxes provides some type of more formalized data model for the Slocum glider, but the larger issue of a standards-based Slocum glider data model remains.
 
 [<b>Those days are over...</b>]()
