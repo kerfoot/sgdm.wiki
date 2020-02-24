@@ -4,11 +4,11 @@ The Slocum Glider Data Model implements a single class, the [Dba](https://github
 
 + [Parsing dba files]()
 + [Basic quality control]() of raw glider sensors
-+ [Meaningful metadata]()
++ [Meaningful metadata]():
     + [Conform to established practices & conventions]()
-    + [Renaming of core variables]()
     + [Addition of descriptive attributes]()
 + [Conversion/interpolation of GPS variables]()
++ [Renaming of core variables]()
 + [Derivation of core physical parameters]()
 + [Efficient & language agnostic data storage]()
 + [Time-series & profile-based data access]()
