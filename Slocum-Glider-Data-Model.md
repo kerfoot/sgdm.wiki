@@ -1,6 +1,6 @@
 # SGDM: Slocum Glider Data Model
 
-The Slocum Glider Data Model implements a single class, the [Dba](), to achieve the following goals:
+The Slocum Glider Data Model implements a single class, the [Dba](https://github.com/kerfoot/sgdm/wiki/API), to achieve the following goals:
 
 + [Parsing dba files]()
 + [Meaningful metadata]()
