@@ -2,7 +2,7 @@
 
 The Slocum Glider Data Model implements a single class, the [Dba](https://github.com/kerfoot/sgdm/wiki/API), to achieve the following goals:
 
-+ [Parsing dba files]()
++ [Consistent interface to one or more dba files](#parsing-and-aggregating-dba-files)
 + [Basic quality control]() of raw glider sensors
 + [Meaningful metadata]():
     + [Conform to established practices & conventions]()
@@ -14,3 +14,5 @@ The Slocum Glider Data Model implements a single class, the [Dba](https://github
 + [Time-series & profile-based data access]()
 + [Integration with existing and yet-to-be-developed processing toolboxes]()
 + [Simplified visualizations for data investigation & analysis]()
+
+## Parsing and Aggregating Dba Files
