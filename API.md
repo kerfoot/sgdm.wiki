@@ -4,6 +4,9 @@
 + [Class Dba](#class-dba)
 + [Properties](#properties)
 + [Methods](#methods)
+    + [process_gps](#process_gps)
+    + [process_raw_ctd](#process_raw_ctd)
+    + [index_profiles](#index_profiles)
 
 ## Class Dba
 The [Dba Class]() is instantiated with a list of one or more dba files:
@@ -26,14 +29,30 @@ With none of the <b>kwargs</b> specified, the default instantiation syntax is:
 
 ## Methods
 
-**_process_gps()_**
+### _process_gps()_
 
-Performs the following steps:
+Performs the following:
 1. Replaces the default value (69696969) for all GPS variables with NaN.
 2. Converts all GPS variables (units=lat or units=lon) from degrees minutes decimal minutes to decimal degrees.
 3. Provided <b>m_gps_lat</b> and <b>m_gps_lon</b> (actual GPS fixes) are contained in the dba(s), linearly interpolates these values and renames them to <b>latitude</b> and <b>longitude</b>, respectively.
 4. Updates the corresponding column definitions for all processed sensors with CF-compliant attributes and associated metadata.
 
+### _process_raw_ctd(p='sci_water_pressure', t='sci_water_temp', c='sci_water_cond')_
 
+Performs the following:
+1. Rename the following variables:
+    + data_frame.index.name -> <b>'time'</b>
+    + t -> <b>'temperature_raw'</b>
+    + p -> <b>'pressure_raw'</b>
+    + c -> <b>'conductivity_raw'</b>
+2. Convert pressure_raw from units of bar to decibar
+3. If <b>latitude</b> and <b>longitude</b> variables exist (from <b>process_gps()</b> above), calculate depth and add as a new variable <b>depth_raw</b>.
+4. Calculate the following products and add as new variables:
+    + <b>salinity_raw</b>
+    + <b>density_raw</b>
+    + <b>sound_speed_raw</b>
+5. Updates the corresponding column definitions for all processed sensors with CF-compliant attributes and associated metadata.
+
+### _index_profiles()_
 
 ## Properties
