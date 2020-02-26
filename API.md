@@ -4,6 +4,8 @@
 + [Class Dba](#class-dba)
 + [Properties](#properties)
     + [df](#df)
+    + [dba_files](#dba_files)
+    + [dba_info](#dba_info)
 + [Processing Methods](#processing-methods)
     + [process_gps](#process_gps)
     + [process_raw_ctd](#process_raw_ctd)
@@ -123,3 +125,53 @@ Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containi
     dtypes: float64(79), object(10)
     memory usage: 27.1+ MB
 
+### _dba_files_
+
+Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containing the headers from each dba file(s), indexed and sorted by creation time, i.e.:
+
+    > dba.dba_files
+    <class 'pandas.core.frame.DataFrame'>
+    DatetimeIndex: 18 entries, 2017-04-24 13:08:26+00:00 to 2017-04-24 22:48:45+00:00
+    Data columns (total 14 columns):
+    dbd_label             18 non-null object
+    encoding_ver          18 non-null object
+    num_ascii_tags        18 non-null object
+    all_sensors           18 non-null object
+    filename              18 non-null object
+    the8x3_filename       18 non-null object
+    filename_extension    18 non-null object
+    filename_label        18 non-null object
+    mission_name          18 non-null object
+    fileopen_time         18 non-null object
+    sensors_per_cycle     18 non-null object
+    num_label_lines       18 non-null object
+    num_segments          18 non-null object
+    segment_filename_0    18 non-null object
+    dtypes: object(14)
+    memory usage: 2.1+ KB
+
+## _dba_info_
+
+Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containing the filename and number of data rows from each dba file(s), indexed and sorted by creation time, i.e.:
+
+    dba.dba_info
+                                                 filename_label  num_rows
+    created_time
+    2017-04-24 13:08:26+00:00   ru28-2017-113-0-0-dbd(02190000)        58
+    2017-04-24 13:12:51+00:00   ru28-2017-113-1-0-dbd(02200000)       657
+    2017-04-24 13:50:29+00:00   ru28-2017-113-2-0-dbd(02210000)       706
+    2017-04-24 14:20:48+00:00   ru28-2017-113-3-0-dbd(02220000)      4400
+    2017-04-24 15:32:17+00:00   ru28-2017-113-3-1-dbd(02220001)        49
+    2017-04-24 15:33:50+00:00   ru28-2017-113-3-2-dbd(02220002)      4484
+    2017-04-24 16:45:21+00:00   ru28-2017-113-3-3-dbd(02220003)        48
+    2017-04-24 16:46:53+00:00   ru28-2017-113-3-4-dbd(02220004)      4478
+    2017-04-24 17:57:34+00:00   ru28-2017-113-3-5-dbd(02220005)        49
+    2017-04-24 17:59:07+00:00   ru28-2017-113-3-6-dbd(02220006)      4444
+    2017-04-24 19:09:13+00:00   ru28-2017-113-3-7-dbd(02220007)        49
+    2017-04-24 19:10:47+00:00   ru28-2017-113-3-8-dbd(02220008)      4419
+    2017-04-24 20:21:28+00:00   ru28-2017-113-3-9-dbd(02220009)        50
+    2017-04-24 20:23:06+00:00  ru28-2017-113-3-10-dbd(02220010)      4536
+    2017-04-24 21:33:45+00:00  ru28-2017-113-3-11-dbd(02220011)        50
+    2017-04-24 21:35:21+00:00  ru28-2017-113-3-12-dbd(02220012)      4521
+    2017-04-24 22:47:11+00:00  ru28-2017-113-3-13-dbd(02220013)        49
+    2017-04-24 22:48:45+00:00  ru28-2017-113-3-14-dbd(02220014)      4564
