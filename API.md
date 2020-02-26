@@ -9,7 +9,7 @@
     + [process_raw_ctd](#process_raw_ctd)
     + [index_profiles](#index_profiles)
 + [Selection Methods](#selection-methods)
-    + [get_tz_variables](#get_tz_variables)
+    + [get_tz_variables](#get_tz_variablesvariable_names)
 
 # Class Dba
 The [Dba Class]() is instantiated with a list of one or more dba files:
