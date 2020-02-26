@@ -3,12 +3,15 @@
 # Contents
 + [Class Dba](#class-dba)
 + [Properties](#properties)
-+ [Methods](#methods)
+    + [df](#df)
++ [Processing Methods](#processing-methods)
     + [process_gps](#process_gps)
     + [process_raw_ctd](#process_raw_ctd)
     + [index_profiles](#index_profiles)
++ [Selection Methods](#selection-methods)
+    + [get_tz_variables](#get_tz_variables)
 
-## Class Dba
+# Class Dba
 The [Dba Class]() is instantiated with a list of one or more dba files:
 
     > from sgdm import Dba
@@ -27,7 +30,7 @@ With none of the <b>kwargs</b> specified, the default instantiation syntax is:
     
     > dba = Dba([dba1,...], gps=False, ctd=False, profiles=False)
 
-## Methods
+## Processing Methods
 
 ### _process_gps()_
 
@@ -55,4 +58,68 @@ Performs the following:
 
 ### _index_profiles()_
 
+## Selection Methods
+
+Shortcut methods for selecting portions of the [self.df](#df) DataFrame.
+
+### _get_tz_variables(variable_names)_
+
+Returns a data frame containing the time-series of depth and the specified variable names in which all rows containing at least one NaN are removed. The depth column is taken from self.depth_sensor.
+
+    > dba.get_tz_variable(['temperature_raw', 'profile_id'])
+                                   depth_raw  temperature_raw  profile_id
+    time
+    2017-04-24 13:08:04.021059990   0.238154           9.8455         1.0
+    2017-04-24 13:08:09.818759918   0.238154           9.8455         1.0
+    2017-04-24 13:09:22.273960114   0.317539           9.8333         1.0
+    2017-04-24 13:09:24.290040016   0.377077           9.8298         1.0
+    2017-04-24 13:09:26.297909975   0.456462           9.8313         1.0
+                                      ...              ...         ...
+    2017-04-24 23:52:46.301209927   0.138924          10.1768       240.0
+    2017-04-24 23:52:48.329010010   0.198463          10.1759       240.0
+    2017-04-24 23:52:50.349760056   0.158770          10.1765       240.0
+    2017-04-24 23:52:52.363130093   0.129001          10.1758       240.0
+    2017-04-24 23:52:54.367739916   0.109155          10.1768       240.0
+    [15388 rows x 3 columns]
+
 ## Properties
+
+### _df_
+
+Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containing all of the parsed and derived variables from the dba file(s), indexed and sorted by time, i.e.:
+
+    > dba.df.info()
+
+    <class 'pandas.core.frame.DataFrame'>
+    DatetimeIndex: 37611 entries, 2017-04-24 13:08:04.021059990 to 2017-04-24 23:54:53.770940065
+    Data columns (total 89 columns):
+    c_fin                              6885 non-null float64
+    c_heading                          6421 non-null float64
+    c_pitch                            6418 non-null float64
+    c_roll                             22 non-null float64
+    c_wpt_lat                          27 non-null float64
+    c_wpt_lon                          27 non-null float64
+    m_altitude                         480 non-null float64
+    m_appear_to_be_at_surface          6917 non-null float64
+    m_coulomb_amphr                    6917 non-null float64
+    m_depth                            6894 non-null float64
+    m_fin                              6917 non-null float64
+    ...
+    conductivity_raw                   16512 non-null float64
+    pressure_raw                       16512 non-null float64
+    temperature_raw                    16512 non-null float64
+    segment                            37611 non-null object
+    the8x3_filename                    37611 non-null object
+    depth_raw                          16512 non-null float64
+    latitude                           37611 non-null float64
+    longitude                          37611 non-null float64
+    profile_time                       36052 non-null object
+    profile_ind                        0 non-null float64
+    profile_dir                        36052 non-null object
+    practical_salinity_raw             16512 non-null float64
+    density_raw                        16512 non-null float64
+    sound_speed_raw                    16512 non-null float64
+    profile_id                         36052 non-null float64
+    dtypes: float64(79), object(10)
+    memory usage: 27.1+ MB
+
