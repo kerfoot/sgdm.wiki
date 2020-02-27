@@ -24,7 +24,7 @@ To do this, we need a DataFrame that displays the number of indexed profiles per
     9    ru28-2017-113-3-6            28
     10   ru28-2017-113-3-8            26
 
-We'd like to plot the the number of profiles per segment as a time-series but, although this data frame is sorted by increasing segment name, there is not time.  We do, however, have the file open time (created_time) as the index of the dba.dba_files data frame:
+We'd like to plot the the number of profiles per segment as a time-series but, although this data frame is sorted by increasing segment name, there are no datetime values.  We do, however, have the file open time (created_time) as the index of the dba.dba_files data frame:
 
     dba.dba_files.info()
     <class 'pandas.core.frame.DataFrame'>
