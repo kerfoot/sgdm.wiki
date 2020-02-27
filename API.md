@@ -3,7 +3,7 @@
 # Contents
 + [Class Dba](#class-dba)
 + [Properties](#properties)
-    + [df](#df)
+    + [data](#data)
     + [dba_files](#dba_files)
     + [dba_info](#dba_info)
     + [profiles](#profiles)
@@ -87,11 +87,11 @@ Returns a data frame containing the time-series of depth and the specified varia
 
 ## Properties
 
-### _df_
+### _data_
 
 Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containing all of the parsed and derived variables from the dba file(s), indexed and sorted by time, i.e.:
 
-    > dba.df.info()
+    > dba.data.info()
 
     <class 'pandas.core.frame.DataFrame'>
     DatetimeIndex: 37611 entries, 2017-04-24 13:08:04.021059990 to 2017-04-24 23:54:53.770940065
