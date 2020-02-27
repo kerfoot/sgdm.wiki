@@ -60,15 +60,16 @@ We need to reset the index on dba.dba_files as it is the 'created_time' datetime
 
     profile_ts.info()
     <class 'pandas.core.frame.DataFrame'>
-    Int64Index: 11 entries, 0 to 10
-    Data columns (total 3 columns):
-    created_time    11 non-null datetime64[ns, UTC]
+    DatetimeIndex: 11 entries, 2017-04-24 13:08:26+00:00 to 2017-04-24 22:48:45+00:00
+    Data columns (total 2 columns):
     segment         11 non-null object
     num_profiles    11 non-null int64
-    dtypes: datetime64[ns, UTC](1), int64(1), object(1)
-    memory usage: 352.0+ bytes
+    dtypes: int64(1), object(1)
+    memory usage: 264.0+ bytes
 
 We can then plot the time-series with:
 
-    > profile_ts.plot(x='created_time', y='num_profiles', linestyle='None', marker='o', markerfacecolor='None', markeredgecolor='k')
+    > profile_ts.plot(y='num_profiles', linestyle='None', marker='o', markerfacecolor='None', markeredgecolor='k')
     > plt.show()
+
+The profiles_ts data frame is stored in the [Dba.segment_profiles]() property.
