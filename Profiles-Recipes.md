@@ -1,4 +1,4 @@
-> [Wiki](https://github.com/kerfoot/sgdm/wiki) ▸ [Cookbook](https://github.com/kerfoot/sgdm/wiki/Cookbook) ▸**Profiles Recipes**
+> [Wiki](https://github.com/kerfoot/sgdm/wiki) ▸ [Cookbook](https://github.com/kerfoot/sgdm/wiki/Cookbook) ▸ **Profiles Recipes**
 
 # Recipes
 + [Plot Profiles per Segment](#profiles-per-segment-time-series)
