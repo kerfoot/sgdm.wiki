@@ -52,9 +52,19 @@ So, what we need to do is to merge these 2 data frames on the segment file name 
 
 Merging 2 pandas data frames on a common column is similar to an [SQL LEFT JOIN](https://www.w3schools.com/sql/sql_join_left.asp) and is accomplished with the following line:
 
-    > profile_ts = pd.merge(left=dba.segment_profiles, right=dba.dba_files.reset_index(), left_on='segment', right_on='segment_filename_0')
+    > profile_ts = pd.merge(left=dba.segment_profiles, right=dba.dba_files.reset_index(), left_on='segment', right_on='segment_filename_0')[['created_time', 'segment', 'num_profiles']]
 
-We need to reset the index on dba.dba_files as it is the 'created_time' datetime that we'd like to use for our time series.
+We need to reset the index on dba.dba_files as it is the 'created_time' datetime that we'd like to use for our time series.  This results in a merged data frame:
+
+    profile_ts.info()
+    <class 'pandas.core.frame.DataFrame'>
+    Int64Index: 11 entries, 0 to 10
+    Data columns (total 3 columns):
+    created_time    11 non-null datetime64[ns, UTC]
+    segment         11 non-null object
+    num_profiles    11 non-null int64
+    dtypes: datetime64[ns, UTC](1), int64(1), object(1)
+    memory usage: 352.0+ bytes
 
 We can then plot the time-series with:
 
