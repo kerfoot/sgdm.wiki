@@ -5,9 +5,11 @@
 
 ## Profiles per Segment Time Series
 
-The [Dba.segment_profiles]() property is a DataFrame that displays the number of indexed profiles per glider segment:
+<b>Problem: We'd like to plot the time-series of the number of profiles per Slocum dba file.</b>
 
-    > dba.segment_profiles
+To do this, we need a DataFrame that displays the number of indexed profiles per glider segment.  We can get this using:
+
+    > segment_profiles = dba.profiles.groupby('segment', sort=False).size().reset_index(name='num_profiles')
     
                    segment  num_profiles
     0    ru28-2017-113-0-0             2
@@ -48,11 +50,11 @@ We'd like to plot the the number of profiles per segment as a time-series but, a
     dtypes: int64(1), object(16)
     memory usage: 2.5+ KB 
 
-So, what we need to do is to merge these 2 data frames on the segment file name contained in dba.segment_profiles and dba.dba_files.  These columns are 'segment' and 'segment_filename_0', respectively.
+So, what we need to do is to merge these 2 data frames on the segment file name contained in segment_profiles and dba.dba_files.  These columns are 'segment' and 'segment_filename_0', respectively.
 
 Merging 2 pandas data frames on a common column is similar to an [SQL LEFT JOIN](https://www.w3schools.com/sql/sql_join_left.asp) and is accomplished with the following line:
 
-    > profile_ts = pd.merge(left=dba.segment_profiles, right=dba.dba_files.reset_index(), left_on='segment', right_on='segment_filename_0')[['created_time', 'segment', 'num_profiles']]
+    > profile_ts = pd.merge(left=segment_profiles, right=dba.dba_files.reset_index(), left_on='segment', right_on='segment_filename_0')[['created_time', 'segment', 'num_profiles']].set_index('created_time')
 
 We need to reset the index on dba.dba_files as it is the 'created_time' datetime that we'd like to use for our time series.  This results in a merged data frame:
 
