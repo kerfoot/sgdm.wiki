@@ -7,6 +7,7 @@
     + [dba_files](#dba_files)
     + [dba_info](#dba_info)
     + [profiles](#profiles)
+    + [segment_profiles](#segment-profiles)
 + [Processing Methods](#processing-methods)
     + [process_gps](#process_gps)
     + [process_raw_ctd](#process_raw_ctd)
@@ -197,3 +198,23 @@ Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containi
     end_depth        240 non-null float64
     dtypes: datetime64[ns](2), float64(3), int64(1), object(1)
     memory usage: 15.0+ KB
+
+## _Segment Profiles_
+
+This property is a Pandas data frame containing the number of indexed profiles for each dba segment, sorted by file creation time:
+
+    > dba.segment_profiles
+    Out[4]:
+                                          segment  num_profiles
+    created_time
+    2017-04-24 13:08:26+00:00   ru28-2017-113-0-0             2
+    2017-04-24 13:12:51+00:00   ru28-2017-113-1-0             6
+    2017-04-24 13:50:29+00:00   ru28-2017-113-2-0             6
+    2017-04-24 14:20:48+00:00   ru28-2017-113-3-0            36
+    2017-04-24 15:33:50+00:00   ru28-2017-113-3-2            30
+    2017-04-24 16:46:53+00:00   ru28-2017-113-3-4            28
+    2017-04-24 17:59:07+00:00   ru28-2017-113-3-6            28
+    2017-04-24 19:10:47+00:00   ru28-2017-113-3-8            26
+    2017-04-24 20:23:06+00:00  ru28-2017-113-3-10            26
+    2017-04-24 21:35:21+00:00  ru28-2017-113-3-12            26
+    2017-04-24 22:48:45+00:00  ru28-2017-113-3-14            26
