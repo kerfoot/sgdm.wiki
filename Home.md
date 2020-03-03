@@ -18,11 +18,7 @@ Other than those directly employed by or affiliated by [Teledyne Webb Research C
     > conda env create -f environment.yml
     > conda activate sgdm
 
-Since this package is not an official conda package, you'll need to follow the instructions provided here:
-
-https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#saving-environment-variables
-
-to add the <b>sgdm</b> paths to <b>PYTHONPATH</b>
+Since this package is not an official conda package, you'll need to follow the instructions provided [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#saving-environment-variables) to add the <b>sgdm</b> paths to <b>PYTHONPATH</b>
 
 
 
