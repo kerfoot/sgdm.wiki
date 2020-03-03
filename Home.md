@@ -4,6 +4,7 @@ Welcome to the sgdm wiki!
 + [Introduction](#introduction)
 + [License](#license)
 + [Installation](#installation)
++ [Cookbook](https://github.com/kerfoot/sgdm/wiki/Cookbook)
 
 ## Introduction
 
