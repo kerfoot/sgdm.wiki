@@ -14,6 +14,7 @@
     + [index_profiles](#index_profiles)
 + [Selection Methods](#selection-methods)
     + [get_tz_variables](#get_tz_variablesvariable_names)
++ [Plotting Methods](#plotting-methods)
 
 # Class Dba
 The [Dba Class]() is instantiated with a list of one or more dba files:
@@ -218,3 +219,19 @@ This property is a Pandas data frame containing the number of indexed profiles f
     2017-04-24 20:23:06+00:00  ru28-2017-113-3-10            26
     2017-04-24 21:35:21+00:00  ru28-2017-113-3-12            26
     2017-04-24 22:48:45+00:00  ru28-2017-113-3-14            26
+
+## Plotting Methods
+
+### _plot_yo_
+
+Plot the depth time-series and, optionally, the indexed yos:
+
+    > dba.plot_yo(profiles=True)
+    > plt.show()
+
+### _plot_profiles_
+
+Plot sensor_name profiles, i.e.: 'temperature_raw'
+
+    > dba.plot_profiles('temperature_raw')
+    >> plt.show()
