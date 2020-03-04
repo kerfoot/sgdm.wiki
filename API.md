@@ -17,6 +17,7 @@
 + [Plotting Methods](#plotting-methods)
     + [plot_yo](#plot_yo)
     + [plot_profiles](#plot_profiles)
+    + [scatter_timeseries](#scatter_timeseries)
 
 # Class Dba
 The [Dba Class]() is instantiated with a list of one or more dba files:
@@ -236,4 +237,23 @@ Plot the depth time-series and, optionally, the indexed yos. Returns the axes ob
 Plot sensor_name profiles, i.e.: 'temperature_raw'.  Returns the axes object in the event that you would like to make changes to the plot prior to rendering.
 
     > ax = dba.plot_profiles('temperature_raw')
-    >> plt.show()
+    > plt.show()
+
+### _scatter_timeseries_
+
+Plot a colorized time series plot of the specified sensor using a rainbow colormap.  Minimum and maximum colormap values are taken from the dataset.
+
+    > ax = dba.scatter_timeseries('temperature_raw')
+    > plt.show()
+
+An alternate colormap can be specified (i.e.: from the cmocean package) as follows:
+ 
+    > import cmocean.cm as cmo
+    > ax = dba.scatter_timeseries('temperature_raw', colormap=cmo.thermal)
+    > plt.show()
+
+You can specify colormap minimum/maximum values using:
+
+    > import cmocean.cm as cmo
+    > ax = dba.scatter_timeseries('temperature_raw', colormap=cmo.thermal, cmin=5., cmax=10.)
+    > plt.show()
