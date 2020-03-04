@@ -226,14 +226,14 @@ This property is a Pandas data frame containing the number of indexed profiles f
 
 ### _plot_yo_
 
-Plot the depth time-series and, optionally, the indexed yos:
+Plot the depth time-series and, optionally, the indexed yos. Returns the axes object in the event that you would like to make changes to the plot prior to rendering.
 
-    > dba.plot_yo(profiles=True)
+    > ax = dba.plot_yo(profiles=True)
     > plt.show()
 
 ### _plot_profiles_
 
-Plot sensor_name profiles, i.e.: 'temperature_raw'
+Plot sensor_name profiles, i.e.: 'temperature_raw'.  Returns the axes object in the event that you would like to make changes to the plot prior to rendering.
 
-    > dba.plot_profiles('temperature_raw')
+    > ax = dba.plot_profiles('temperature_raw')
     >> plt.show()
