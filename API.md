@@ -15,6 +15,8 @@
 + [Selection Methods](#selection-methods)
     + [get_tz_variables](#get_tz_variablesvariable_names)
 + [Plotting Methods](#plotting-methods)
+    + [plot_yo](#plot_yo)
+    + [plot_profiles](#plot_profiles)
 
 # Class Dba
 The [Dba Class]() is instantiated with a list of one or more dba files:
