@@ -1,6 +1,7 @@
 > [Wiki](https://github.com/kerfoot/sgdm/wiki) ▸ **Dba Class API**
 
 # Contents
++ [Background](#background)
 + [Class Dba](#class-dba)
 + [Properties](#properties)
     + [data](#data)
@@ -19,6 +20,9 @@
     + [plot_profiles](#plot_profiles)
     + [scatter_timeseries](#scatter_timeseries)
 
+# Background
+
+
 # Class Dba
 The [Dba Class]() is instantiated with a list of one or more dba files:
 
@@ -26,7 +30,32 @@ The [Dba Class]() is instantiated with a list of one or more dba files:
     
     > dba = Dba([dba1,...], **kwargs)
 
-All files are loaded and aggregated into a pandas [DataFrame](), sorted by time and indexed by <b>m_present_time</b>.  You may also specify basic processing (<b>not performed by default</b>) through the following optional <b>kwargs</b>:
+All files are loaded and aggregated into a pandas [DataFrame](), sorted by time and indexed by <b>m_present_time</b>:
+
+    > dba.data.index.name
+    'time'  
+
+Along with a time index, an important consideration with the Slocum glider is selection of a depth/pressure sensor.  All depth/pressure related processing is performed using a selected depth/pressure sensor.  Once the dba files are loaded, the [Dba]() class chooses a depth/pressure sensor from those available in the dba files. Default selection of the depth/pressure is determined as follows:
+
+1. If Dba([dba_files], ctd=False), then the basic CTD variable processing is not performed and <b>sci_water_pressure</b> is selected, provided it is available.  If it is not found in the dba files, then the first sensor available in [dba.depth_vars]() is chosen.
+2. If Dba([dba_files], ctd=True), then <b>depth_raw</b> is selected.
+
+Available depth/pressure sensors are available via the [dba.depth_vars]() property:
+
+    > pp(dba.depth_vars)
+    ['m_depth',
+    'm_pressure',
+    'm_water_depth',
+    'sci_water_pressure',
+    'pressure_raw',
+    'depth_raw']
+
+The selected depth/pressure sensor is available via the [dba.depth_sensor]() property:
+
+    > dba.depth_sensor
+    'depth_raw'
+
+You may also specify basic processing (<b>not performed by default</b>) through the following optional <b>kwargs</b>:
 
 + <b>gps=True</b>: convert all native gps sensors from NMEA coordinates to decimal degrees, remove bad GPS hits, interpolate m_gps_lat and m_gps_lon and add the interpolated sensors as new columns (latitude and longitude, respectively).
 + <b>ctd=True</b>: rename core CTD variables and calculate core CTD products.  Renamed variables end in <b>'_raw'</b>.
@@ -65,6 +94,12 @@ Performs the following:
 5. Updates the corresponding column definitions for all processed sensors with CF-compliant attributes and associated metadata.
 
 ### _index_profiles()_
+
+Indexes the depth time-series to find the start and stop times of all profiles contained in the instance.  The depth time-series uses <b>dba.depth_sensor</b> for the depth/pressure values.  This results in the following additions to the instance:
+
++ [dba.profiles](#profiles)
++ dba.data['profile_id']: 0 based integer specifying the profile.
++ dba.data['profile_time']: mean time of the indexed profile.
 
 ## Selection Methods
 
