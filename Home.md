@@ -9,6 +9,8 @@ Welcome to the sgdm wiki!
 
 ## Introduction
 
+Python implementation of a data model for loading, processing and visualization of native Slocum glider data files inspired by and compliant with the [GliderTools package](https://glidertools.readthedocs.io/en/latest/index.html).
+
 ## License
 
 Other than those directly employed by or affiliated with [Teledyne Webb Research Corporation](http://www.teledynemarine.com/webb-research/), this software is packaged, distributed and available under the [GNUv3.0 Public License](https://github.com/kerfoot/sgdm/blob/master/LICENSE).
