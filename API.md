@@ -19,6 +19,7 @@
     + [plot_yo](#plot_yo)
     + [plot_profiles](#plot_profiles)
     + [scatter_timeseries](#scatter_timeseries)
++ [XArray](#xarray)
 
 # Background
 
@@ -292,3 +293,19 @@ You can specify colormap minimum/maximum values using:
     > import cmocean.cm as cmo
     > ax = dba.scatter_timeseries('temperature_raw', colormap=cmo.thermal, cmin=5., cmax=10.)
     > plt.show()
+
+# XArray
+
+### _to_xarray()_
+
+Export the Dba dataframe (dba.data) to an [xarray Dataset](http://xarray.pydata.org/en/stable/data-structures.html#dataset) by performing the following steps:
+
+1. Convert the dataframe to a dataset object.
+2. The attributes contained in <b>dba.column_defs</b> are attached to each of the respective [DataArray](http://xarray.pydata.org/en/stable/data-structures.html#dataarray) in the Dataset.
+3. Default encodings are set on each [DataArray](http://xarray.pydata.org/en/stable/data-structures.html#dataarray) in the Dataset to provide for efficient writing of NetCDF files.
+
+For example:
+
+    > ds = dba.to_xarray()
+    > ds.to_netcdf('/tmp/out.nc')
+
