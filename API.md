@@ -9,6 +9,8 @@
     + [dba_info](#dba_info)
     + [profiles](#profiles)
     + [segment_profiles](#segment-profiles)
+    + [profiles_summary](#profiles-summary)
+    + [column_defs](#column-defs)
 + [Processing Methods](#processing-methods)
     + [process_gps](#process_gps)
     + [process_raw_ctd](#process_raw_ctd)
@@ -67,64 +69,6 @@ With none of the <b>kwargs</b> specified, the default instantiation syntax is:
     > from sgdm import Dba
     
     > dba = Dba([dba1,...], gps=False, ctd=False, profiles=False)
-
-## Processing Methods
-
-### _process_gps()_
-
-Performs the following:
-1. Replaces the default value (69696969) for all GPS variables with NaN.
-2. Converts all GPS variables (units=lat or units=lon) from degrees minutes decimal minutes to decimal degrees.
-3. Provided <b>m_gps_lat</b> and <b>m_gps_lon</b> (actual GPS fixes) are contained in the dba(s), linearly interpolates these values and renames them to <b>latitude</b> and <b>longitude</b>, respectively.
-4. Updates the corresponding column definitions for all processed sensors with CF-compliant attributes and associated metadata.
-
-### _process_raw_ctd(p='sci_water_pressure', t='sci_water_temp', c='sci_water_cond')_
-
-Performs the following:
-1. Rename the following variables:
-    + data_frame.index.name -> <b>'time'</b>
-    + t -> <b>'temperature_raw'</b>
-    + p -> <b>'pressure_raw'</b>
-    + c -> <b>'conductivity_raw'</b>
-2. Convert pressure_raw from units of bar to decibar
-3. If <b>latitude</b> and <b>longitude</b> variables exist (from <b>process_gps()</b> above), calculate depth and add as a new variable <b>depth_raw</b>.
-4. Calculate the following products and add as new variables:
-    + <b>salinity_raw</b>
-    + <b>density_raw</b>
-    + <b>sound_speed_raw</b>
-5. Updates the corresponding column definitions for all processed sensors with CF-compliant attributes and associated metadata.
-
-### _index_profiles()_
-
-Indexes the depth time-series to find the start and stop times of all profiles contained in the instance.  The depth time-series uses <b>dba.depth_sensor</b> for the depth/pressure values.  This results in the following additions to the instance:
-
-+ [dba.profiles](#profiles)
-+ dba.data['profile_id']: 0 based integer specifying the profile.
-+ dba.data['profile_time']: mean time of the indexed profile.
-
-## Selection Methods
-
-Shortcut methods for selecting portions of the [self.df](#df) DataFrame.
-
-### _get_tz_variables(variable_names)_
-
-Returns a data frame containing the time-series of depth and the specified variable names in which all rows containing at least one NaN are removed. The depth column is taken from self.depth_sensor.
-
-    > dba.get_tz_variable(['temperature_raw', 'profile_id'])
-                                   depth_raw  temperature_raw  profile_id
-    time
-    2017-04-24 13:08:04.021059990   0.238154           9.8455         1.0
-    2017-04-24 13:08:09.818759918   0.238154           9.8455         1.0
-    2017-04-24 13:09:22.273960114   0.317539           9.8333         1.0
-    2017-04-24 13:09:24.290040016   0.377077           9.8298         1.0
-    2017-04-24 13:09:26.297909975   0.456462           9.8313         1.0
-                                      ...              ...         ...
-    2017-04-24 23:52:46.301209927   0.138924          10.1768       240.0
-    2017-04-24 23:52:48.329010010   0.198463          10.1759       240.0
-    2017-04-24 23:52:50.349760056   0.158770          10.1765       240.0
-    2017-04-24 23:52:52.363130093   0.129001          10.1758       240.0
-    2017-04-24 23:52:54.367739916   0.109155          10.1768       240.0
-    [15388 rows x 3 columns]
 
 ## Properties
 
@@ -195,7 +139,7 @@ Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containi
     dtypes: int64(1), object(16)
     memory usage: 2.5+ KB
 
-## _dba_info_
+### _dba_info_
 
 Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containing the filename and size of each dba file, indexed and sorted by creation time, i.e.:
 
@@ -221,7 +165,7 @@ Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containi
     2017-04-24 22:47:11+00:00  ru28-2017-113-3-13-dbd(02220013)    30187
     2017-04-24 22:48:45+00:00  ru28-2017-113-3-14-dbd(02220014)  2532682
 
-## _profiles_
+### _profiles_
 
 Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containing information on each indexed profile:
 
@@ -239,9 +183,9 @@ Pandas [DataFrame](https://pandas.pydata.org/docs/reference/frame.html) containi
     dtypes: datetime64[ns](2), float64(3), int64(1), object(1)
     memory usage: 15.0+ KB
 
-## _Segment Profiles_
+### _segment_profiles_
 
-This property is a Pandas data frame containing the number of indexed profiles for each dba segment, sorted by file creation time:
+Convenience property that returns a Pandas data frame containing the number of indexed profiles for each dba segment, sorted by file creation time:
 
     > dba.segment_profiles
     Out[4]:
@@ -258,6 +202,133 @@ This property is a Pandas data frame containing the number of indexed profiles f
     2017-04-24 20:23:06+00:00  ru28-2017-113-3-10            26
     2017-04-24 21:35:21+00:00  ru28-2017-113-3-12            26
     2017-04-24 22:48:45+00:00  ru28-2017-113-3-14            26
+
+### _profiles_summary_
+
+Convenience property that returns a Pandas data frame containing the start_depth, end_depth and number of points in the profile, sorted by file creation time:
+
+    > dba.profiles_summary
+    Out[34]:
+                                   start_depth  end_depth  num_points
+    midpoint_time
+    2017-04-24 14:23:24.365480065     0.218308  17.602829          77
+    2017-04-24 14:25:28.085040092    17.602829   2.877680          49
+    2017-04-24 14:27:04.001555085     2.877680  17.642519          49
+    2017-04-24 14:28:41.967785001    17.642519   3.036448          51
+    2017-04-24 14:30:20.813354969     3.036448  18.029487          50
+    2017-04-24 14:32:01.098239898    18.029487   3.086063          51
+    2017-04-24 14:33:37.878509879     2.937218  17.612754          47
+    2017-04-24 14:35:15.791365027    17.612754   2.907449          53
+    2017-04-24 14:36:53.201220035     2.907449  18.128711          46
+    2017-04-24 14:38:31.038314938    18.128711   2.996756          54
+    2017-04-24 14:40:15.950559974     2.996756  18.575212          53
+    2017-04-24 14:42:02.917785048    18.575212   2.619684          56
+    2017-04-24 14:43:50.970394969     2.619684  18.287469          54
+    2017-04-24 14:45:34.893919945    18.287469   2.957065          52
+    2017-04-24 14:47:16.717329979     2.957065  18.406536          52
+    2017-04-24 14:49:00.020459890    18.406536   3.135678          52
+    2017-04-24 14:50:36.189634919     3.046372  17.086878          45
+    2017-04-24 14:52:05.834885001    17.086878   3.254754          47
+    2017-04-24 14:53:37.558030009     3.254754  16.570920          47
+    2017-04-24 14:55:08.813279986    16.570920   3.115833          46
+    2017-04-24 14:56:38.973464966     3.115833  16.531232          46
+    2017-04-24 14:58:12.149425030    16.531232   2.986834          49
+    2017-04-24 14:59:45.865965009     2.986834  16.580844          47
+    2017-04-24 15:01:15.677034974    16.580844   3.115833          45
+    2017-04-24 15:02:43.844329953     3.115833  17.047192          45
+    2017-04-24 15:04:18.945704937    17.047192   2.778452          52
+    2017-04-24 15:05:56.244244933     2.778452  17.811208          47
+    2017-04-24 15:07:33.006850123    17.811208   3.125756          52
+    2017-04-24 15:09:13.896605134     3.334138  17.860820          50
+    2017-04-24 15:10:55.785979867    17.860820   2.907451          52
+    2017-04-24 15:12:34.519239902     2.897528  17.692142          48
+    2017-04-24 15:14:11.700039982    17.692142   2.957066          51
+    2017-04-24 15:15:49.973324894     2.957066  18.267633          48
+    2017-04-24 15:17:32.830639958    18.386700   3.046373          56
+    2017-04-24 15:19:15.715530037     3.046373  18.892733          49
+    2017-04-24 15:21:24.126314997    18.892733   0.168693          81
+
+### _column_defs_
+
+Dictionary that stores variable metadata used for plotting and [export to xarray Dataset]:
+
+    > pp(dba.column_defs)
+    {'c_fin': {
+        'attrs': {
+            'dtype': 'f4',
+            'long_name': 'c_fin',
+            'native_sensor_name': 'c_fin',
+            'units': 'rad'},
+        'nc_var_name': 'c_fin',
+        'type': 'f4'},
+     'c_heading': {
+         'attrs': {
+             'dtype': 'f4',
+             'long_name': 'c_heading',
+             'native_sensor_name': 'c_heading',
+             'units': 'rad'},
+        'nc_var_name': 'c_heading',
+        'type': 'f4'},
+     ...
+    }
+
+## Processing Methods
+
+### _process_gps()_
+
+Performs the following:
+1. Replaces the default value (69696969) for all GPS variables with NaN.
+2. Converts all GPS variables (units=lat or units=lon) from degrees minutes decimal minutes to decimal degrees.
+3. Provided <b>m_gps_lat</b> and <b>m_gps_lon</b> (actual GPS fixes) are contained in the dba(s), linearly interpolates these values and renames them to <b>latitude</b> and <b>longitude</b>, respectively.
+4. Updates the corresponding column definitions for all processed sensors with CF-compliant attributes and associated metadata.
+
+### _process_raw_ctd(p='sci_water_pressure', t='sci_water_temp', c='sci_water_cond')_
+
+Performs the following:
+1. Rename the following variables:
+    + data_frame.index.name -> <b>'time'</b>
+    + t -> <b>'temperature_raw'</b>
+    + p -> <b>'pressure_raw'</b>
+    + c -> <b>'conductivity_raw'</b>
+2. Convert pressure_raw from units of bar to decibar
+3. If <b>latitude</b> and <b>longitude</b> variables exist (from <b>process_gps()</b> above), calculate depth and add as a new variable <b>depth_raw</b>.
+4. Calculate the following products and add as new variables:
+    + <b>salinity_raw</b>
+    + <b>density_raw</b>
+    + <b>sound_speed_raw</b>
+5. Updates the corresponding column definitions for all processed sensors with CF-compliant attributes and associated metadata.
+
+### _index_profiles()_
+
+Indexes the depth time-series to find the start and stop times of all profiles contained in the instance.  The depth time-series uses <b>dba.depth_sensor</b> for the depth/pressure values.  This results in the following additions to the instance:
+
++ [dba.profiles](#profiles)
++ dba.data['profile_id']: 0 based integer specifying the profile.
++ dba.data['profile_time']: mean time of the indexed profile.
+
+## Selection Methods
+
+Shortcut methods for selecting portions of the [self.df](#df) DataFrame.
+
+### _get_tz_variables(variable_names)_
+
+Returns a data frame containing the time-series of depth and the specified variable names in which all rows containing at least one NaN are removed. The depth column is taken from self.depth_sensor.
+
+    > dba.get_tz_variable(['temperature_raw', 'profile_id'])
+                                   depth_raw  temperature_raw  profile_id
+    time
+    2017-04-24 13:08:04.021059990   0.238154           9.8455         1.0
+    2017-04-24 13:08:09.818759918   0.238154           9.8455         1.0
+    2017-04-24 13:09:22.273960114   0.317539           9.8333         1.0
+    2017-04-24 13:09:24.290040016   0.377077           9.8298         1.0
+    2017-04-24 13:09:26.297909975   0.456462           9.8313         1.0
+                                      ...              ...         ...
+    2017-04-24 23:52:46.301209927   0.138924          10.1768       240.0
+    2017-04-24 23:52:48.329010010   0.198463          10.1759       240.0
+    2017-04-24 23:52:50.349760056   0.158770          10.1765       240.0
+    2017-04-24 23:52:52.363130093   0.129001          10.1758       240.0
+    2017-04-24 23:52:54.367739916   0.109155          10.1768       240.0
+    [15388 rows x 3 columns]
 
 ## Plotting Methods
 
