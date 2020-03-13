@@ -20,6 +20,7 @@
 + [Plotting Methods](#plotting-methods)
     + [plot_yo](#plot_yo)
     + [plot_profiles](#plot_profiles)
+    + [plot_profile](#plot_profile)
     + [scatter_timeseries](#scatter_timeseries)
 + [XArray](#xarray)
 
@@ -346,6 +347,18 @@ Plot sensor_name profiles, i.e.: 'temperature_raw'.  Returns the axes object in 
     > ax = dba.plot_profiles('temperature_raw')
     > plt.show()
 
+### _plot_profile_
+
+Plot 1 or 2 variables from the profile identified by profile_number.
+
+Plotting 1 variable:
+
+    > dba.plot_profile_vars(0, 'temperature_raw',)
+
+or 2 variables:
+
+    > dba.plot_profile_vars(0, 'temperature_raw', 'practical_salinity_raw')
+    
 ### _scatter_timeseries_
 
 Plot a colorized time series plot of the specified sensor using a rainbow colormap.  Minimum and maximum colormap values are taken from the dataset.
