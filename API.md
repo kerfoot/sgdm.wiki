@@ -359,7 +359,7 @@ An alternate colormap can be specified as follows:
     > ax = dba.scatter_timeseries('temperature_raw', colormap=cmo.thermal)
     > plt.show()
 
-We recommend checking out [cmocean](https://matplotlib.org/cmocean/) if the [matplotlib colormaps package](https://matplotlib.org/api/cm_api.html?highlight=cm#module-matplotlib.cm).
+We recommend checking out [cmocean](https://matplotlib.org/cmocean/) if the [matplotlib colormaps package](https://matplotlib.org/api/cm_api.html?highlight=cm#module-matplotlib.cm) doesn't suffice.
 
 You can specify colormap minimum/maximum values using:
 
