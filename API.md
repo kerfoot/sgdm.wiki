@@ -17,6 +17,7 @@
     + [index_profiles](#index_profiles)
 + [Selection Methods](#selection-methods)
     + [get_tz_variables](#get_tz_variablesvariable_names)
+    + [slice_profile_by_id](#slice_profile_by_id)
 + [Plotting Methods](#plotting-methods)
     + [plot_yo](#plot_yo)
     + [plot_profiles](#plot_profiles)
@@ -283,7 +284,7 @@ Performs the following:
 3. Provided <b>m_gps_lat</b> and <b>m_gps_lon</b> (actual GPS fixes) are contained in the dba(s), linearly interpolates these values and renames them to <b>latitude</b> and <b>longitude</b>, respectively.
 4. Updates the corresponding column definitions for all processed sensors with CF-compliant attributes and associated metadata.
 
-### _process_raw_ctd(p='sci_water_pressure', t='sci_water_temp', c='sci_water_cond')_
+### _process_raw_ctd()_
 
 Performs the following:
 1. Rename the following variables:
@@ -311,7 +312,7 @@ Indexes the depth time-series to find the start and stop times of all profiles c
 
 Shortcut methods for selecting portions of the [self.df](#df) DataFrame.
 
-### _get_tz_variables(variable_names)_
+### _get_tz_variables()_
 
 Returns a data frame containing the time-series of depth and the specified variable names in which all rows containing at least one NaN are removed. The depth column is taken from self.depth_sensor.
 
@@ -330,6 +331,12 @@ Returns a data frame containing the time-series of depth and the specified varia
     2017-04-24 23:52:52.363130093   0.129001          10.1758       240.0
     2017-04-24 23:52:54.367739916   0.109155          10.1768       240.0
     [15388 rows x 3 columns]
+
+### _slice_profile_by_id_
+
+Return a data frame containing only data from the profile identified by profile_number
+
+    > profile = dba.slice_profile_by_id(0)
 
 ## Plotting Methods
 
