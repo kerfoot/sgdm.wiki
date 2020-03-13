@@ -252,7 +252,7 @@ Convenience property that returns a Pandas data frame containing the start_depth
 
 ### _column_defs_
 
-Dictionary that stores variable metadata used for plotting and exporting to and [xarray Dataset](#to_xarray):
+Dictionary that stores variable metadata used for plotting and exporting to an [xarray Dataset](#to_xarray):
 
     > pp(dba.column_defs)
     {'c_fin': {
