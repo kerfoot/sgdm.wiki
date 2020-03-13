@@ -353,11 +353,13 @@ Plot a colorized time series plot of the specified sensor using a rainbow colorm
     > ax = dba.scatter_timeseries('temperature_raw')
     > plt.show()
 
-An alternate colormap can be specified (i.e.: from the cmocean package) as follows:
+An alternate colormap can be specified as follows:
  
     > import cmocean.cm as cmo
     > ax = dba.scatter_timeseries('temperature_raw', colormap=cmo.thermal)
     > plt.show()
+
+We recommend checking out [cmocean](https://matplotlib.org/cmocean/) if the [matplotlib colormaps package](https://matplotlib.org/api/cm_api.html?highlight=cm#module-matplotlib.cm).
 
 You can specify colormap minimum/maximum values using:
 
